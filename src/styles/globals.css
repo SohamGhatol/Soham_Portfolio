@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  .dark {
+    --background: #101112;
+    --foreground: #F5F5F5;
+    --surface: #181818;
+    --surface-hover: #222325;
+    --elevated: #222325;
+    --card: #181818;
+    --card-foreground: #F5F5F5;
+    --border: #2A2C2E;
+    --border-strong: #383838;
+    --border-hover: rgba(255, 121, 0, 0.55);
+    --primary: #FF7900;
+    --primary-hover: #E56A00;
+    --primary-glow: rgba(255, 121, 0, 0.14);
+    --accent: #FF8C35;
+    --accent-copper: #FF8C35;
+    --accent-slate: #999999;
+    --success: #3EA27A;
+    --warning: #D7A23B;
+    --error: #D05D58;
+    --muted: #B0AEA8;
+    --muted-foreground: #999999;
+  }
+
+  .light {
+    --background: #F6F5F2;
+    --foreground: #141517;
+    --surface: #FFFFFF;
+    --surface-hover: #F0EEE8;
+    --elevated: #ECEAE4;
+    --card: #FFFFFF;
+    --card-foreground: #141517;
+    --border: rgba(16, 17, 18, 0.10);
+    --border-strong: rgba(16, 17, 18, 0.20);
+    --border-hover: rgba(224, 99, 0, 0.5);
+    --primary: #E06300;
+    --primary-hover: #C85600;
+    --primary-glow: rgba(224, 99, 0, 0.12);
+    --accent: #E06300;
+    --accent-copper: #E06300;
+    --accent-slate: #666666;
+    --success: #2E8B57;
+    --warning: #C68A28;
+    --error: #C2433D;
+    --muted: #525252;
+    --muted-foreground: #666666;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: clip;
+    min-height: 100vh;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    transition: none;
+  }
+
+  ::selection {
+    background: rgba(255, 121, 0, 0.28);
+    color: var(--foreground);
+  }
+}
+
+/* Editorial Surface & Utility Classes */
+.editorial-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.editorial-divider {
+  border-color: var(--border-strong);
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.light .glass-panel {
+  box-shadow: 0 4px 18px 0 rgba(0, 0, 0, 0.05);
+}
+
+.glass-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.light .glass-pill {
+  background: var(--elevated);
+}
+
+/* Text Gradients for Copper & Slate */
+.text-gradient {
+  background: linear-gradient(135deg, #F6F5F3 0%, #DFDDD7 50%, #A6A39C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light .text-gradient {
+  background: linear-gradient(135deg, #1D1D1F 0%, #3A3834 50%, #66645E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, #D89B65 0%, #C27A45 50%, #E4B594 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-copper {
+  background: linear-gradient(135deg, #F0D5C1 0%, #D89B65 40%, #C27A45 80%, #A86636 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-copper {
+  box-shadow: 0 0 40px -10px rgba(194, 122, 69, 0.35);
+}
+
+.glow-graphite {
+  box-shadow: 0 0 40px -10px rgba(36, 40, 44, 0.5);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(194, 122, 69, 0.6);
+}
+
+/* Print Styles for ATS Resume */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+  }
+  .no-print,
+  nav,
+  header,
+  canvas,
+  .mouse-spotlight {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .glass-panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+  .page-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

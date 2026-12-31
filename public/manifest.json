@@ -1,0 +1,16 @@
+{
+  "name": "Soham Nilesh Ghatol - Portfolio",
+  "short_name": "Soham Ghatol",
+  "description": "AI & Data Science Engineer & Full-Stack Developer Portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090A0F",
+  "theme_color": "#090A0F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
