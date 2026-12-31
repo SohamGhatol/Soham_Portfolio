@@ -251,7 +251,7 @@ export default function BentoProjectDetailModal({
                       <div className="text-[10px] font-mono text-muted-foreground uppercase">
                         {metric.label}
                       </div>
-                      <div className="text-xl font-black font-heading text-white tracking-tight">
+                      <div className="text-xl font-bold font-heading text-foreground tracking-tight">
                         {metric.value}
                       </div>
                       {metric.change && (
@@ -279,7 +279,7 @@ export default function BentoProjectDetailModal({
                     className="p-4 rounded-2xl bg-surface/60 dark:bg-[#1A1D20]/70 border border-border/70 hover:border-primary/40 transition-all space-y-2 relative"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">
+                      <span className="text-xs font-bold text-foreground">
                         {node.step}
                       </span>
                       <span
@@ -450,7 +450,7 @@ export default function BentoProjectDetailModal({
                         </div>
                       </div>
                       <div className="px-1">
-                        <div className="text-xs font-bold text-white truncate">
+                        <div className="text-xs font-bold text-foreground truncate">
                           {item.title}
                         </div>
                         <p className="text-[11px] text-muted-foreground line-clamp-1">
@@ -483,7 +483,7 @@ export default function BentoProjectDetailModal({
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                       </div>
-                      <div className="text-sm font-bold text-white">
+                      <div className="text-sm font-bold text-foreground">
                         {rel.title}
                       </div>
                       <p className="text-[11px] text-muted-foreground line-clamp-1">
